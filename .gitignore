@@ -1,0 +1,33 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Build outputs and temporary release files
+build/
+dist/
+tmp/
+release-assets/
+*.apk
+*.aab
+*.exe
+*.msi
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
