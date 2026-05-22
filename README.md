@@ -15,10 +15,16 @@ It is intentionally kept separate from the main development repository so public
 Use the GitHub Releases page for the latest stable builds:
 
 - [View Aurex Releases](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases)
-- [Download Android APK v1.0.2](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.2/Aurex-Android-v1.0.2.apk)
-- [Download Windows Installer v1.0.2](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.2/Aurex-Windows-Setup-v1.0.2.exe)
+- [Download Android APK v1.0.3](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.3/Aurex-Android-v1.0.3.apk)
+- [Download Windows Installer v1.0.3](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.3/Aurex-Windows-Setup-v1.0.3.exe)
 
 ## Release Notes
+
+### v1.0.3
+
+- Recovers expired or broken native auth sessions instead of showing Profile/Room auth error screens.
+- Clears invalid local auth state so users can sign in again cleanly on Android and Windows.
+- Keeps Profile and Rooms on the normal sign-in flow when a session needs refresh.
 
 ### v1.0.2
 
@@ -40,6 +46,7 @@ Aurex uses semantic versioning for public distributions:
 - `v1.0.0` for the first public stable release
 - `v1.0.1` for fixes and maintenance updates
 - `v1.0.2` for native distribution fixes and reliability updates
+- `v1.0.3` for native auth recovery fixes
 - `v1.1.0` for new features that remain backward compatible
 
 ## Repository Scope
