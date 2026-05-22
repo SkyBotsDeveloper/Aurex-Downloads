@@ -15,8 +15,16 @@ It is intentionally kept separate from the main development repository so public
 Use the GitHub Releases page for the latest stable builds:
 
 - [View Aurex Releases](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases)
-- [Download Android APK v1.0.1](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.1/Aurex-Android-v1.0.1.apk)
-- [Download Windows Installer v1.0.1](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.1/Aurex-Windows-Setup-v1.0.1.exe)
+- [Download Android APK v1.0.2](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.2/Aurex-Android-v1.0.2.apk)
+- [Download Windows Installer v1.0.2](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.2/Aurex-Windows-Setup-v1.0.2.exe)
+
+## Release Notes
+
+### v1.0.2
+
+- Fixes Android and Windows builds so Rooms and Profile stay configured without needing separate native Supabase build defines.
+- Includes the latest web playback, loading-state, history, UI, and fallback music reliability updates.
+- Keeps release downloads versioned separately for Android and Windows.
 
 ## Release Asset Naming
 
@@ -31,6 +39,7 @@ Aurex uses semantic versioning for public distributions:
 
 - `v1.0.0` for the first public stable release
 - `v1.0.1` for fixes and maintenance updates
+- `v1.0.2` for native distribution fixes and reliability updates
 - `v1.1.0` for new features that remain backward compatible
 
 ## Repository Scope
