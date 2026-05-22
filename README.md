@@ -15,6 +15,8 @@ It is intentionally kept separate from the main development repository so public
 Use the GitHub Releases page for the latest stable builds:
 
 - [View Aurex Releases](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases)
+- [Download Android APK v1.0.1](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.1/Aurex-Android-v1.0.1.apk)
+- [Download Windows Installer v1.0.1](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.1/Aurex-Windows-Setup-v1.0.1.exe)
 
 ## Release Asset Naming
 
