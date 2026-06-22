@@ -1,0 +1,29 @@
+{
+  "version": "1.1.0",
+  "build": 5,
+  "releaseDate": "2026-06-22",
+  "sourceRepository": "https://github.com/SkyBotsDeveloper/AurexWeb",
+  "sourceCommit": "fe900a9fe8739de107d22a2e52ba52ab2831b862",
+  "releaseUrl": "https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/tag/v1.1.0",
+  "downloads": {
+    "android": {
+      "fileName": "Aurex-Android-v1.1.0.apk",
+      "url": "https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.1.0/Aurex-Android-v1.1.0.apk",
+      "size": 65480796,
+      "sha256": "22388B2215B27F0F07D3BE7BC925EE2592389A6EC1A56462A9AA90C7E8EF8D00"
+    },
+    "windows": {
+      "fileName": "Aurex-Windows-v1.1.0.zip",
+      "url": "https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.1.0/Aurex-Windows-v1.1.0.zip",
+      "size": 26901511,
+      "sha256": "65F8B905A1AAB02C739EF4357647DA79810FB79183E3CBCA086425146211A897"
+    }
+  },
+  "changelog": [
+    "Improved playback stability and pause/resume reliability.",
+    "Added smart search queues and integrated Aurex online fallback search.",
+    "Added smart audio cache settings, cleanup, and hot retention.",
+    "Added autoplay with local personalization and YouTube-like similarity filtering.",
+    "Cleaned up lyrics UX and polished the Android liquid glass shell."
+  ]
+}

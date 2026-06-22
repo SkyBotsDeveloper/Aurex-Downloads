@@ -15,10 +15,18 @@ It is intentionally kept separate from the main development repository so public
 Use the GitHub Releases page for the latest stable builds:
 
 - [View Aurex Releases](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases)
-- [Download Android APK v1.0.3](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.3/Aurex-Android-v1.0.3.apk)
-- [Download Windows Installer v1.0.3](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.0.3/Aurex-Windows-Setup-v1.0.3.exe)
+- [Download Android APK v1.1.0](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.1.0/Aurex-Android-v1.1.0.apk)
+- [Download Windows ZIP v1.1.0](https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.1.0/Aurex-Windows-v1.1.0.zip)
 
 ## Release Notes
+
+### v1.1.0
+
+- Improves playback stability, pause/resume reliability, and queue handling.
+- Adds smart search queues with integrated Aurex online fallback search and playback.
+- Adds native smart audio cache controls with cleanup, hot retention, and Settings UI.
+- Adds autoplay with local personalization and improved YouTube-like similarity filtering.
+- Cleans up lyrics availability behavior and polishes the Android liquid glass shell.
 
 ### v1.0.3
 
@@ -37,7 +45,7 @@ Use the GitHub Releases page for the latest stable builds:
 Aurex release assets follow stable versioned names:
 
 - `Aurex-Android-vX.Y.Z.apk`
-- `Aurex-Windows-Setup-vX.Y.Z.exe`
+- `Aurex-Windows-vX.Y.Z.zip`
 
 ## Versioning Policy
 
