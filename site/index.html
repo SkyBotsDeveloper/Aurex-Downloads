@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Download the latest Aurex Music release for Android and Windows."
+    />
+    <title>Aurex Music Downloads</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #05070d;
+        --panel: rgba(15, 23, 42, 0.68);
+        --panel-strong: rgba(17, 27, 46, 0.9);
+        --text: #f8fbff;
+        --muted: #a8b3c7;
+        --line: rgba(255, 255, 255, 0.13);
+        --accent: #38bdf8;
+        --accent-2: #8b5cf6;
+        --success: #6ee7b7;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.28), transparent 28rem),
+          radial-gradient(circle at 82% 12%, rgba(139, 92, 246, 0.2), transparent 26rem),
+          linear-gradient(145deg, #05070d 0%, #0a1020 48%, #060812 100%);
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 72%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 36px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 46px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        box-shadow: 0 12px 28px rgba(56, 189, 248, 0.28);
+      }
+
+      .brand span {
+        font-size: 1.06rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+
+      .nav-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.055);
+        backdrop-filter: blur(18px);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .hero-copy,
+      .download-card,
+      .info-card,
+      .checksum-card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(28px);
+      }
+
+      .hero-copy {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(28px, 5vw, 56px);
+        border-radius: 32px;
+      }
+
+      .hero-copy::after {
+        position: absolute;
+        right: -88px;
+        bottom: -116px;
+        width: 260px;
+        height: 260px;
+        border-radius: 999px;
+        content: "";
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      }
+
+      .version-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        padding: 8px 12px;
+        border: 1px solid rgba(110, 231, 183, 0.26);
+        border-radius: 999px;
+        color: var(--success);
+        background: rgba(110, 231, 183, 0.1);
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(2.55rem, 6.2vw, 5.9rem);
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+      }
+
+      .lead {
+        max-width: 620px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.02rem, 2vw, 1.2rem);
+        line-height: 1.7;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+        color: #dce7f8;
+      }
+
+      .hero-meta span {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.055);
+      }
+
+      .download-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100%;
+        padding: 26px;
+        border-radius: 28px;
+        background:
+          linear-gradient(150deg, rgba(56, 189, 248, 0.13), transparent 38%),
+          var(--panel-strong);
+      }
+
+      .download-card h2,
+      .info-card h2,
+      .checksum-card h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .download-card p,
+      .info-card p,
+      .checksum-card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .buttons {
+        display: grid;
+        gap: 14px;
+        margin: 26px 0;
+      }
+
+      .button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 64px;
+        padding: 15px 18px;
+        border-radius: 20px;
+        color: #03111f;
+        text-decoration: none;
+        background: linear-gradient(135deg, #7dd3fc, #38bdf8 56%, #a78bfa);
+        box-shadow: 0 18px 44px rgba(56, 189, 248, 0.22);
+        font-weight: 850;
+      }
+
+      .button.secondary {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--line);
+        box-shadow: none;
+      }
+
+      .button small {
+        display: block;
+        margin-top: 3px;
+        color: rgba(3, 17, 31, 0.72);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .button.secondary small {
+        color: var(--muted);
+      }
+
+      .arrow {
+        font-size: 1.4rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .info-card,
+      .checksum-card {
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .changes {
+        display: grid;
+        gap: 12px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .changes li {
+        display: flex;
+        gap: 10px;
+        color: #d6e1f5;
+        line-height: 1.55;
+      }
+
+      .changes li::before {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        margin-top: 9px;
+        border-radius: 999px;
+        content: "";
+        background: var(--accent);
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+      }
+
+      .checksum-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .checksum {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .checksum strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      code {
+        color: #c8eaff;
+        word-break: break-all;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      footer a {
+        color: #c8eaff;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav {
+          margin-bottom: 26px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          width: min(100% - 22px, 1120px);
+          padding-top: 16px;
+        }
+
+        .nav {
+          align-items: flex-start;
+        }
+
+        .nav-link {
+          padding: 0 12px;
+          font-size: 0.88rem;
+        }
+
+        .hero-copy,
+        .download-card,
+        .info-card,
+        .checksum-card {
+          border-radius: 22px;
+        }
+
+        .hero-meta {
+          display: grid;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="nav" aria-label="Download page navigation">
+        <a class="brand" href="/" aria-label="Aurex Music downloads">
+          <img src="./aurex_logo_square.png" alt="" />
+          <span>Aurex Music</span>
+        </a>
+        <a
+          class="nav-link"
+          href="https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/tag/v1.1.0"
+          rel="noopener"
+        >
+          GitHub release
+        </a>
+      </nav>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <div class="version-pill">Latest release v1.1.0</div>
+          <h1 id="page-title">Download Aurex for Android and Windows.</h1>
+          <p class="lead">
+            The latest Aurex Music release includes the refined liquid-glass shell,
+            smarter playback queues, Aurex online fallback playback, Smart Cache,
+            autoplay improvements, and cleaner lyrics behavior.
+          </p>
+          <div class="hero-meta" aria-label="Release metadata">
+            <span>Released June 22, 2026</span>
+            <span>Android APK</span>
+            <span>Windows ZIP</span>
+          </div>
+        </div>
+
+        <aside class="download-card" aria-label="Download Aurex v1.1.0">
+          <div>
+            <h2>Aurex v1.1.0</h2>
+            <p>Choose your platform. If a download does not start, use the release page fallback.</p>
+          </div>
+
+          <div class="buttons">
+            <a
+              class="button"
+              href="https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.1.0/Aurex-Android-v1.1.0.apk"
+              rel="noopener"
+            >
+              <span>
+                Download for Android
+                <small>Aurex-Android-v1.1.0.apk</small>
+              </span>
+              <span class="arrow" aria-hidden="true">-></span>
+            </a>
+            <a
+              class="button secondary"
+              href="https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/download/v1.1.0/Aurex-Windows-v1.1.0.zip"
+              rel="noopener"
+            >
+              <span>
+                Download for Windows
+                <small>Aurex-Windows-v1.1.0.zip</small>
+              </span>
+              <span class="arrow" aria-hidden="true">-></span>
+            </a>
+          </div>
+
+          <a
+            class="nav-link"
+            href="https://github.com/SkyBotsDeveloper/Aurex-Downloads/releases/tag/v1.1.0"
+            rel="noopener"
+          >
+            Open fallback release page
+          </a>
+        </aside>
+      </section>
+
+      <section class="grid" aria-label="Release details">
+        <article class="info-card">
+          <h2>What changed</h2>
+          <ul class="changes">
+            <li>Playback resume reliability and smarter queue continuation.</li>
+            <li>Aurex online fallback search and playback for missing songs.</li>
+            <li>Native Smart Cache with settings, cleanup, size guard, and hot retention.</li>
+            <li>Autoplay and local personalized suggestion ranking.</li>
+            <li>Premium liquid-glass app shell polish for mobile and desktop.</li>
+          </ul>
+        </article>
+
+        <article class="checksum-card">
+          <h2>Release integrity</h2>
+          <p>Use these SHA-256 checksums if you need to verify downloaded files.</p>
+          <div class="checksum-list">
+            <div class="checksum">
+              <strong>Android APK</strong>
+              <code>22388B2215B27F0F07D3BE7BC925EE2592389A6EC1A56462A9AA90C7E8EF8D00</code>
+            </div>
+            <div class="checksum">
+              <strong>Windows ZIP</strong>
+              <code>65F8B905A1AAB02C739EF4357647DA79810FB79183E3CBCA086425146211A897</code>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <span>Aurex Music v1.1.0</span>
+        <span>
+          Need the web app?
+          <a href="https://aurexweb.vercel.app/" rel="noopener">Open Aurex Web</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
